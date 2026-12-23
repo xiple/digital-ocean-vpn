@@ -24,5 +24,6 @@ resource "digitalocean_droplet" "vpn" {
   size    = var.dropblet_size
   vpc_uuid = data.digitalocean_vpc.default.id
   ssh_keys = [data.digitalocean_ssh_key.wireguard.id]
+  user_data = file("${path.module}/scripts/wg-setup.sh")
   tags = ["vpn"]
 }
