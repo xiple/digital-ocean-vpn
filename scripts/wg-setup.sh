@@ -28,7 +28,7 @@ mkdir -p $CLIENTS_DIR
 wg genkey | (umask 0077 && tee ${WG_DIR}/server.key) | wg pubkey > ${WG_DIR}/server.pub
 
 # Generate a client key
-wg genkey | (umask 0077 && tee ${CLIENTS_DIR}/client01.key) | wg pubkey > ${CLIENTS_DIR}/client01.pub
+wg genkey | (umask 0077 && tee ${CLIENTS_DIR}/wg0.key) | wg pubkey > ${CLIENTS_DIR}/wg0.pub
 
 # Generate pre-shared key for server and client
 (umask 0077; wg genpsk > ${WG_DIR}/server-client01.psk)
@@ -46,16 +46,16 @@ PostUp = iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
 
 [Peer]
-PublicKey = $(cat ${CLIENTS_DIR}/client01.pub)
+PublicKey = $(cat ${CLIENTS_DIR}/wg0.pub)
 PresharedKey = $(cat ${WG_DIR}/server-client01.psk)
 AllowedIPs = 10.10.10.2/32
 EOF
 
 # Create client configuration
-cat > ${CLIENTS_DIR}/client01.conf <<EOF
+cat > ${CLIENTS_DIR}/wg0.conf <<EOF
 [Interface]
 Address = 10.10.10.2/32
-PrivateKey = $(cat ${CLIENTS_DIR}/client01.key)
+PrivateKey = $(cat ${CLIENTS_DIR}/wg0.key)
 
 [Peer]
 PublicKey = $(cat ${WG_DIR}/server.pub)
