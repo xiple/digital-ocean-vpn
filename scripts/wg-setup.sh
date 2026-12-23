@@ -3,7 +3,8 @@
 set -euo pipefail
 set -x
 
-WG_SERVER_ENDPOINT=TBD
+# Call digital ocean metadata API to retrieve droplet public IPv4 address
+WG_SERVER_ENDPOINT=$(curl -sX GET "http://169.254.169.254/metadata/v1/interfaces/public/0/ipv4/address")
 WG_SERVER_PORT=51820
 WG_DIR=/etc/wireguard
 CLIENTS_DIR=/root/wireguard-clients
