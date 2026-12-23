@@ -41,6 +41,8 @@ cat > ${WG_DIR}/wg0.conf <<EOF
 Address = 10.10.10.1/24
 ListenPort = ${WG_SERVER_PORT}
 PrivateKey = $(cat ${WG_DIR}/server.key)
+PostUp = iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
 
 [Peer]
 PublicKey = $(cat ${CLIENTS_DIR}/client01.pub)
