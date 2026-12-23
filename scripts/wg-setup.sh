@@ -1,7 +1,7 @@
 #!/bin/bash
 
 set -euo pipefail
-set -x
+#set -x
 
 # Call digital ocean metadata API to retrieve droplet public IPv4 address
 WG_SERVER_ENDPOINT=$(curl -sX GET "http://169.254.169.254/metadata/v1/interfaces/public/0/ipv4/address")
@@ -11,7 +11,7 @@ CLIENTS_DIR=/root/wireguard-clients
 IPFW_DROPIN=/etc/sysctl.d/90-ip-forwarding.conf
 
 apt update
-#apt -y upgrade
+apt -y upgrade
 
 apt -y install wireguard
 
@@ -41,6 +41,7 @@ cat > ${WG_DIR}/wg0.conf <<EOF
 Address = 10.10.10.1/24
 ListenPort = ${WG_SERVER_PORT}
 PrivateKey = $(cat ${WG_DIR}/server.key)
+# Default FORWARD policy is accept on ubuntu. Only nat rules needed in this case.
 PostUp = iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 PostDown = iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
 
