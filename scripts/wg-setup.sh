@@ -13,7 +13,7 @@ IPFW_DROPIN=/etc/sysctl.d/90-ip-forwarding.conf
 apt update
 apt -y upgrade
 
-apt -y install wireguard
+apt -y install wireguard qrencode
 
 # Enable IP forwarding
 echo 'net.ipv4.ip_forward = 1' | tee -a $IPFW_DROPIN
@@ -64,6 +64,9 @@ Endpoint = ${WG_SERVER_ENDPOINT}:${WG_SERVER_PORT}
 # Route all IPv4 and IPv6 traffic to server
 AllowedIPs = 0.0.0.0/0, ::/0
 EOF
+
+# Generate qr code for client on mobile device
+qrencode -t ansiutf8 -r wg0.conf -o wg0.qr
 
 # Make wg0 interface up at boot
 systemctl enable wg-quick@wg0.service
