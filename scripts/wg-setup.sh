@@ -56,6 +56,7 @@ cat > ${CLIENTS_DIR}/wg0.conf <<EOF
 [Interface]
 Address = 10.10.10.2/32
 PrivateKey = $(cat ${CLIENTS_DIR}/wg0.key)
+DNS = 1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001
 
 [Peer]
 PublicKey = $(cat ${WG_DIR}/server.pub)
@@ -66,7 +67,7 @@ AllowedIPs = 0.0.0.0/0, ::/0
 EOF
 
 # Generate qr code for client on mobile device
-qrencode -t ansiutf8 -r wg0.conf -o wg0.qr
+qrencode -t ansiutf8 -r ${CLIENTS_DIR}/wg0.conf -o ${CLIENTS_DIR}/wg0.qr
 
 # Make wg0 interface up at boot
 systemctl enable wg-quick@wg0.service
