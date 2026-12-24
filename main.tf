@@ -27,3 +27,43 @@ resource "digitalocean_droplet" "vpn" {
   user_data = file("${path.module}/scripts/wg-setup.sh")
   tags = ["vpn"]
 }
+
+resource "digitalocean_firewall" "wireguard" {
+  name = "wireguard-node-fw"
+
+  droplet_ids = [digitalocean_droplet.vpn.id]
+
+  inbound_rule {
+    protocol = "icmp"
+    source_addresses = ["0.0.0.0/0", "::/0"]
+  }
+
+  inbound_rule {
+    protocol = "tcp"
+    port_range = "22"
+    source_addresses = var.allowed_ssh_ips
+  }
+
+  inbound_rule {
+    protocol = "udp"
+    port_range = var.wireguard_port
+    source_addresses = var.allowed_wireguard_ips
+  }
+
+  outbound_rule {
+    protocol = "icmp"
+    destination_addresses = ["0.0.0.0/0", "::/0"]
+  }
+
+  outbound_rule {
+    protocol = "tcp"
+    port_range = "1-65535"
+    destination_addresses = ["0.0.0.0/0", "::/0"]
+  }
+
+  outbound_rule {
+    protocol = "udp"
+    port_range = "1-65535"
+    destination_addresses = ["0.0.0.0/0", "::/0"]
+  }
+}

@@ -21,3 +21,21 @@ variable "region" {
   type = string
   default = "ams3"
 }
+
+variable "allowed_ssh_ips" {
+  description = "Public IP(s) allowed to connect VPN server via SSH"
+  type = list(string)
+  default = [ "0.0.0.0/0", "::/0" ]
+}
+
+variable "wireguard_port" {
+  description = "Wireguard port for client and server"
+  type = number
+  default = 51820
+}
+
+variable "allowed_wireguard_ips" {
+  description = "Public IP(s) allowed to send wireguard traffic to VPN server"
+  type = list(string)
+  default = [ "0.0.0.0/0", "::/0" ]
+}
