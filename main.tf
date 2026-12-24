@@ -25,7 +25,10 @@ resource "digitalocean_droplet" "vpn" {
   vpc_uuid = data.digitalocean_vpc.default.id
   ssh_keys = [data.digitalocean_ssh_key.wireguard.id]
   user_data = file("${path.module}/scripts/wg-setup.sh")
-  tags = ["vpn"]
+  tags = [
+    "vpn",
+    "managed-by:terraform"
+  ]
 }
 
 resource "digitalocean_firewall" "wireguard" {
@@ -66,4 +69,9 @@ resource "digitalocean_firewall" "wireguard" {
     port_range = "1-65535"
     destination_addresses = ["0.0.0.0/0", "::/0"]
   }
+
+  tags = [
+    "vpn",
+    "managed-by:terraform"
+  ]
 }
